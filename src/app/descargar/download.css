@@ -1,0 +1,39 @@
+.download-page{min-height:100svh;padding:36px 24px 28px;color:#071a35;background:radial-gradient(ellipse at 80% 6%,#dff4ed 0,transparent 30%),linear-gradient(145deg,#f5f8fc,#eaf2f8)}
+.download-wrap{width:min(1060px,100%);margin:0 auto}
+.download-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;color:#4f6074;font-size:14px;font-weight:750}
+.download-back:hover{color:#087fee}
+.download-heading{padding:38px 46px 34px;border-radius:26px;color:#fff;background:linear-gradient(125deg,#06162f,#103b62);box-shadow:0 20px 55px #102f4b18}
+.download-logo{display:block;width:165px;height:auto;margin:0 0 28px;object-fit:contain}
+.download-kicker{display:inline-flex;align-items:center;gap:7px;color:#a3f2c1;font-size:11px;font-weight:950;letter-spacing:.13em}
+.download-heading h1{margin:14px 0 12px;font-size:clamp(38px,5vw,54px);line-height:1.03;letter-spacing:-.05em}
+.download-heading h1 em{color:#43db8a;font-style:normal}
+.download-heading>p{max-width:610px;margin:0;color:#c4d2e1;font-size:15px;line-height:1.65}
+.selected-app{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:20px 0;padding:20px 24px;border:1px solid #cfe3f4;border-radius:19px;background:#f3f9ff}
+.selected-eyebrow{color:#087fee;font-size:10px;font-weight:950;letter-spacing:.12em}
+.selected-app h2{display:flex;align-items:baseline;gap:10px;margin:6px 0;font-size:23px;letter-spacing:-.035em}
+.selected-app h2 small{color:#65768a;font-size:12px;font-weight:650;letter-spacing:0}
+.selected-app p{margin:0;color:#637187;font-size:13px}
+.download-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-width:205px;min-height:50px;padding:0 17px;border-radius:13px;color:#fff;background:linear-gradient(110deg,#087fee,#1267e9);box-shadow:0 10px 22px #087fee2b;font-size:13px;font-weight:900;transition:transform .2s,box-shadow .2s}
+.download-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px #087fee40}
+.download-primary.is-unavailable{justify-content:center;color:#627287;background:#e5ebf2;box-shadow:none}
+.app-catalog{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.app-card{display:grid;grid-template-columns:minmax(0,1fr) 148px;align-items:center;gap:12px;min-height:220px;padding:22px;border:1px solid #dce5ee;border-radius:20px;background:#fff;box-shadow:0 9px 25px #102f4b08;transition:border-color .2s,transform .2s,box-shadow .2s}
+.app-card:hover{transform:translateY(-2px);border-color:#aacdf2;box-shadow:0 14px 32px #102f4b12}
+.app-card.is-current{border-color:#1485ed;box-shadow:inset 0 0 0 1px #1485ed,0 10px 28px #087fee13}
+.app-audience{color:#078a54;font-size:10px;font-weight:950;letter-spacing:.11em;text-transform:uppercase}
+.app-card h2{margin:6px 0 7px;font-size:23px;letter-spacing:-.035em}
+.app-card-copy>p{margin:0;color:#65758a;font-size:12px;line-height:1.55}
+.app-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.app-link{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;color:#086bc8;background:#e9f4ff;font-size:10px;font-weight:850}
+.app-link:hover{background:#d9ebff}
+.app-link.is-pending{color:#798697;background:#f0f3f6;font-weight:700}
+.download-copy{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:5px 0;border:0;color:#087fee;background:transparent;font-size:11px;font-weight:850;cursor:pointer}
+.download-copy:hover{color:#075ab0}
+.app-qr{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 7px;border-radius:13px;background:#f5f8fb}
+.app-qr:hover{background:#eef6ff}
+.app-qr svg{display:block;width:120px;height:120px;image-rendering:pixelated}
+.app-qr small{color:#637187;text-align:center;font-size:9px;font-weight:800}
+.download-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:21px;color:#76869a;font-size:11px}
+.download-footer svg{color:#087fee}
+@media(max-width:800px){.download-heading{padding:32px}.app-catalog{grid-template-columns:1fr}.app-card{min-height:190px}}
+@media(max-width:520px){.download-page{padding:20px 14px}.download-back{margin-bottom:15px}.download-heading{padding:27px 22px;border-radius:21px}.download-logo{width:145px;margin-bottom:24px}.download-heading h1{font-size:39px}.download-heading>p{font-size:13px}.selected-app{align-items:flex-start;flex-direction:column;padding:18px;margin:14px 0}.selected-app h2{font-size:21px}.download-primary{width:100%}.app-card{grid-template-columns:minmax(0,1fr) 106px;gap:8px;padding:16px}.app-card h2{font-size:20px}.app-qr{padding:7px 3px}.app-qr svg{width:96px;height:96px}.app-link{font-size:9px}.download-footer{flex-wrap:wrap;text-align:center}}

@@ -15,6 +15,7 @@ const navItems = [
   { label: "Qué hacemos", href: "#servicios" },
   { label: "Ciudades", href: "#ciudades" },
   { label: "Para negocios", href: "#aliados" },
+  { label: "Descargas", href: "/descargar" },
 ];
 
 const experiences = [
@@ -23,7 +24,7 @@ const experiences = [
     description: "Pide servicios locales, solicita entregas y compra en establecimientos de tu ciudad desde una sola experiencia.",
     icon: Smartphone, tone: "blue", image: "/apps/buyer.png",
     points: ["Servicios cerca de ti", "Seguimiento de solicitudes", "Soporte local"],
-    cta: "Abrir KroniX", href: "https://buyer.kronix.co",
+    cta: "Descargar o abrir KroniX", href: "/descargar",
   },
   {
     eyebrow: "PARA TRABAJADORES INDEPENDIENTES", title: "KroniX Pro",
@@ -97,10 +98,10 @@ export default function Home() {
         <div className="container header-inner">
           <a href="#inicio" aria-label="Ir al inicio"><BrandLogo priority /></a>
           <nav className="desktop-nav" aria-label="Navegación principal">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<GameNavigation /></nav>
-          <a className="header-cta" href="#ecosistema">Explorar KroniX <ArrowRight size={17} /></a>
+          <a className="header-cta" href="/descargar">Descargar KroniX <ArrowRight size={17} /></a>
           <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
-        {menuOpen && <nav className="mobile-nav" aria-label="Navegación móvil">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<GameNavigation /><a href="#ecosistema" onClick={() => setMenuOpen(false)}>Explorar KroniX</a></nav>}
+        {menuOpen && <nav className="mobile-nav" aria-label="Navegación móvil">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<GameNavigation /><a href="/descargar" onClick={() => setMenuOpen(false)}>Descargar KroniX</a></nav>}
       </header>
 
       <section className="hero" id="inicio">
@@ -110,7 +111,7 @@ export default function Home() {
             <div className="eyebrow"><span /> Tecnología local que sí se mueve contigo</div>
             <h1>Tu ciudad.<br />Tus oportunidades.<br /><em>Una sola red.</em></h1>
             <p className="hero-lead">KroniX conecta personas, trabajadores y negocios para resolver lo cotidiano, impulsar lo local y compartir nuevos caminos.</p>
-            <div className="hero-actions"><a className="button button--primary" href="https://buyer.kronix.co">Usar KroniX <ArrowRight size={19} /></a><a className="button button--ghost" href="#ecosistema">Conocer el ecosistema</a></div>
+            <div className="hero-actions"><a className="button button--primary" href="/descargar">Descargar o abrir KroniX <ArrowRight size={19} /></a><a className="button button--ghost" href="#ecosistema">Conocer el ecosistema</a></div>
             <div className="hero-proof"><div><MapPin size={18} /><span><strong>2 ciudades</strong>San Gil y Granada</span></div><div><UsersRound size={18} /><span><strong>Hecho con la comunidad</strong>Tecnología cercana</span></div></div>
           </motion.div>
           <PhonePreview />
@@ -151,7 +152,7 @@ export default function Home() {
         </div>
       </div></section>
 
-      <section className="closing" id="contacto"><div className="closing-orb closing-orb--one" /><div className="closing-orb closing-orb--two" /><div className="container closing-inner"><div><span className="kicker">EL FUTURO TAMBIÉN SE CONSTRUYE DESDE AQUÍ</span><h2>Haz parte del movimiento KroniX</h2><p>Clientes, trabajadores, conductores y negocios: hay una forma de avanzar juntos.</p></div><div className="closing-actions"><a className="button button--light" href="https://buyer.kronix.co">Empezar con KroniX <ArrowRight /></a><a className="support-link" href="mailto:soporte@kronix.co"><Headphones /> soporte@kronix.co</a></div></div></section>
+      <section className="closing" id="contacto"><div className="closing-orb closing-orb--one" /><div className="closing-orb closing-orb--two" /><div className="container closing-inner"><div><span className="kicker">EL FUTURO TAMBIÉN SE CONSTRUYE DESDE AQUÍ</span><h2>Haz parte del movimiento KroniX</h2><p>Clientes, trabajadores, conductores y negocios: hay una forma de avanzar juntos.</p></div><div className="closing-actions"><a className="button button--light" href="/descargar">Descargar o abrir KroniX <ArrowRight /></a><a className="support-link" href="mailto:soporte@kronix.co"><Headphones /> soporte@kronix.co</a></div></div></section>
 
       <footer><div className="container footer-top"><div className="footer-brand"><BrandLogo /><p>Tecnología local para conectar personas, oportunidades y ciudades.</p></div><div><h3>Explora</h3><a href="#ecosistema">Ecosistema</a><a href="#servicios">Qué hacemos</a><a href="#ciudades">Ciudades</a></div><div><h3>Comunidad</h3><a href="#aliados">Para negocios</a><a href="#aliados">KroniX Pro</a><a href="#ruta-kronix">Ruta KroniX</a></div><div><h3>Ayuda y legal</h3><a href="mailto:soporte@kronix.co">Soporte</a><a href="/eliminar-cuenta-ruta-kronix">Eliminar cuenta Ruta KroniX</a><a href="mailto:soporte@kronix.co?subject=Privacidad%20KroniX">Privacidad y datos</a></div></div><div className="container footer-bottom"><span>© 2026 KroniX Tecnología S.A.S.</span><span>Hecho en Colombia para nuestras ciudades.</span></div></footer>
     </main>
