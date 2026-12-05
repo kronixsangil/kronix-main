@@ -5,48 +5,9 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowLeft, ArrowRight, Check, Copy, Monitor, Smartphone } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useState, useSyncExternalStore } from "react";
+import { apps, getApp, type Platform } from "./apps";
 
-type Device = "android" | "ios" | "desktop";
-type AppLinks = Record<Device, string | null>;
-
-const downloadUrl = "https://kronix.co/descargar";
-const apps: { id: string; name: string; audience: string; description: string; links: AppLinks }[] = [
-  {
-    id: "customer",
-    name: "KroniX",
-    audience: "Clientes",
-    description: "Pide servicios, entregas y productos de establecimientos de tu ciudad.",
-    links: { android: null, ios: null, desktop: "https://buyer.kronix.co" },
-  },
-  {
-    id: "workers",
-    name: "KroniX Pro",
-    audience: "Trabajadores",
-    description: "Gestiona tu perfil y encuentra oportunidades para prestar tus servicios.",
-    links: { android: null, ios: null, desktop: null },
-  },
-  {
-    id: "stores",
-    name: "Tiendas KroniX",
-    audience: "Establecimientos",
-    description: "Administra tu negocio y atiende pedidos desde el ecosistema KroniX.",
-    links: { android: null, ios: null, desktop: null },
-  },
-  {
-    id: "ruta",
-    name: "Ruta KroniX",
-    audience: "Viajes compartidos",
-    description: "Publica recorridos, consulta viajes y solicita puestos disponibles.",
-    links: { android: null, ios: "https://apps.apple.com/co/app/ruta-kronix/id6831235789", desktop: null },
-  },
-  {
-    id: "carga",
-    name: "Carga KroniX",
-    audience: "Operación logística",
-    description: "Herramientas para coordinar y hacer seguimiento a la operación de carga.",
-    links: { android: null, ios: null, desktop: null },
-  },
-];
+type Device = Platform;
 
 const deviceLabels: Record<Device, string> = { android: "Google Play", ios: "App Store", desktop: "Web" };
 
@@ -75,14 +36,14 @@ function serverDevice(): Device {
 }
 
 function appCardUrl(id: string) {
-  return `${downloadUrl}?app=${encodeURIComponent(id)}`;
+  return `https://kronix.co/ir?app=${encodeURIComponent(id)}`;
 }
 
 export default function DownloadChooser() {
   const device = useSyncExternalStore(subscribeToDevice, detectDevice, serverDevice);
   const appId = useSyncExternalStore(subscribeToLocation, selectedAppId, () => "customer");
   const [copiedAppId, setCopiedAppId] = useState<string | null>(null);
-  const selectedApp = apps.find((app) => app.id === appId) ?? apps[0];
+  const selectedApp = getApp(appId);
   const target = selectedApp.links[device];
 
   async function copyLink(url: string, appId: string, appName: string) {
@@ -105,7 +66,7 @@ export default function DownloadChooser() {
           </Link>
           <span className="download-kicker"><ArrowDownToLine size={15} /> CENTRO DE APLICACIONES</span>
           <h1>Todas las apps KroniX.<br /><em>Un solo lugar.</em></h1>
-          <p>Escanea el QR de una aplicación o abre su enlace. Te mostramos la opción adecuada para tu dispositivo.</p>
+          <p>Escanea el QR o comparte el enlace de una aplicación. Tu celular abrirá directamente su ficha en Google Play o App Store.</p>
         </section>
 
         <section className="selected-app" aria-live="polite">
@@ -146,7 +107,7 @@ export default function DownloadChooser() {
                   </div>
                   <button className="download-copy" type="button" onClick={() => void copyLink(qrUrl, app.id, app.name)}>
                     {copiedAppId === app.id ? <Check size={16} /> : <Copy size={16} />}
-                    {copiedAppId === app.id ? "Enlace copiado" : "Copiar enlace"}
+                    {copiedAppId === app.id ? "Enlace copiado" : "Copiar enlace inteligente"}
                   </button>
                 </div>
                 <a className="app-qr" href={qrUrl} aria-label={`Abrir página de descarga de ${app.name}`}>
