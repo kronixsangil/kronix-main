@@ -11,7 +11,10 @@ function detectPlatform(userAgent: string): Platform {
 export async function GET(request: Request) {
   const incomingUrl = new URL(request.url);
   const app = getApp(incomingUrl.searchParams.get("app"));
-  const platform = detectPlatform(request.headers.get("user-agent") ?? "");
+  const requestedPlatform = incomingUrl.searchParams.get("platform");
+  const platform = requestedPlatform === "android" || requestedPlatform === "ios"
+    ? requestedPlatform
+    : detectPlatform(request.headers.get("user-agent") ?? "");
   const destination = app.links[platform] ?? new URL(`/descargar?app=${encodeURIComponent(app.id)}`, incomingUrl).toString();
 
   return new Response(null, {
