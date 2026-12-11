@@ -3,7 +3,7 @@
    Cache local de activos básicos para experiencia offline de demostración.
    ========================================================================== */
 
-const CACHE_NAME = 'spc-sangil-demo-v1.2.0';
+const CACHE_NAME = 'spc-sangil-demo-v1.3.0';
 
 const CORE_ASSETS = [
   './',

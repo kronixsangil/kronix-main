@@ -67,8 +67,9 @@
     function applyContrast(mode) {
       html.setAttribute('data-contrast', mode);
       localStorage.setItem('spc_contrast', mode);
-      const btn = $('#btn-contrast');
-      if (btn) btn.setAttribute('aria-pressed', String(mode === 'high'));
+      $$('[data-contrast-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(mode === 'high'));
+      });
     }
 
     applyScale(savedScale);
@@ -81,14 +82,13 @@
       });
     });
 
-    const contrastBtn = $('#btn-contrast');
-    if (contrastBtn) {
+    $$('[data-contrast-toggle]').forEach((contrastBtn) => {
       contrastBtn.addEventListener('click', () => {
         const next = html.getAttribute('data-contrast') === 'high' ? 'normal' : 'high';
         applyContrast(next);
         showToast(next === 'high' ? 'Modo alto contraste activado' : 'Contraste estándar restaurado');
       });
-    }
+    });
   }
 
   /* ------------------------------------------------------------------------
