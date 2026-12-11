@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import GameNavigation from "./GameNavigation";
+import ProjectNavigation from "./ProjectNavigation";
 
 const navItems = [
   { label: "Ecosistema", href: "#ecosistema" },
@@ -97,11 +98,11 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <a href="#inicio" aria-label="Ir al inicio"><BrandLogo priority /></a>
-          <nav className="desktop-nav" aria-label="Navegación principal">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<GameNavigation /></nav>
+          <nav className="desktop-nav" aria-label="Navegación principal">{navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}<ProjectNavigation /><GameNavigation /></nav>
           <a className="header-cta" href="/descargar">Descargar KroniX <ArrowRight size={17} /></a>
           <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
-        {menuOpen && <nav className="mobile-nav" aria-label="Navegación móvil">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<GameNavigation /><a href="/descargar" onClick={() => setMenuOpen(false)}>Descargar KroniX</a></nav>}
+        {menuOpen && <nav className="mobile-nav" aria-label="Navegación móvil">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}<ProjectNavigation /><GameNavigation /><a href="/descargar" onClick={() => setMenuOpen(false)}>Descargar KroniX</a></nav>}
       </header>
 
       <section className="hero" id="inicio">

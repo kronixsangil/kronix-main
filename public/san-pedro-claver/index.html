@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-font-scale="normal" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Centro de Bienestar del Anciano San Pedro Claver de San Gil — Propuesta Web y PWA</title>
+  <meta name="description" content="Propuesta de sitio web y aplicación web progresiva (PWA) para el Centro de Bienestar del Anciano San Pedro Claver de San Gil, Santander. Tradición vicentina desde 1890." />
+  <meta name="theme-color" content="#2B4230" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="San Pedro Claver" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+  <!-- Tipografías editoriales con respaldo offline de sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Aviso de modo sin conexión (PWA) -->
+  <div id="offline-banner" class="offline-banner" role="status" aria-live="polite">
+    Estás navegando sin conexión: la PWA muestra las páginas y recursos locales guardados en esta demostración.
+  </div>
+
+  <!-- Barra superior utilitaria: Estado demo + Accesibilidad para adultos mayores y familias -->
+  <div class="top-utility">
+    <div class="container top-utility__inner">
+      <div class="top-utility__meta">
+        <span class="demo-pill">
+          <span class="demo-pill__dot" aria-hidden="true"></span>
+          Propuesta interactiva de demostración · San Gil, Santander
+        </span>
+        <span>Trayectoria vicentina desde el 8 de septiembre de 1890</span>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Opciones de lectura accesible">
+        <span class="a11y-label">Lectura:</span>
+        <button type="button" class="a11y-btn" data-font-btn="normal" aria-pressed="true" title="Tamaño de letra normal">A</button>
+        <button type="button" class="a11y-btn" data-font-btn="large" aria-pressed="false" title="Tamaño de letra grande">A+</button>
+        <button type="button" class="a11y-btn" data-font-btn="xlarge" aria-pressed="false" title="Tamaño de letra muy grande">A++</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false" title="Alternar alto contraste">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado principal -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="brand" aria-label="Inicio — Centro de Bienestar del Anciano San Pedro Claver">
+        <img src="./assets/icons/logo-san-pedro-claver.png" alt="Escudo del Centro de Bienestar del Anciano San Pedro Claver" class="brand__logo" width="50" height="50" />
+        <div class="brand__text">
+          <span class="brand__eyebrow">San Gil · Desde 1890</span>
+          <span class="brand__name">San Pedro Claver</span>
+          <span class="brand__sub">Centro de Bienestar del Anciano</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="is-active">Inicio</a>
+        <a href="#historia">Historia</a>
+        <a href="#espacios">Espacios</a>
+        <a href="#bienestar">Bienestar</a>
+        <a href="#familias">Familias</a>
+        <a href="#visitas">Visitas</a>
+        <a href="#donaciones">Donaciones</a>
+        <a href="#pqr">PQR</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline btn--sm" data-pwa-install aria-label="Instalar aplicación web progresiva">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4"></path>
+            <path d="M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2"></path>
+          </svg>
+          <span>Instalar PWA</span>
+        </button>
+        <a href="#donaciones" class="btn btn--terracotta btn--sm btn--hide-mobile">Apoyar el hogar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ====================================================================
+         1. INICIO — HERO CON LA ABUELITA FELIZ EN EL PATIO REAL DEL HOGAR
+         ==================================================================== -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div id="hero-stage" class="hero-stage">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span>San Gil, Santander · Fundado en 1890</span>
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+              Un hogar para vivir <em>con alegría</em>
+            </h1>
+            <p class="hero-lead">
+              Más de un siglo de vocación vicentina acompañando con amor, tranquilidad y dignidad a las personas mayores menos favorecidas y desprotegidas en San Gil.
+            </p>
+            <div class="hero-actions">
+              <a href="#historia" class="btn btn--gold">
+                <span>Conocer el Centro</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14m-6-6l6 6-6 6"></path>
+                </svg>
+              </a>
+              <a href="#visitas" class="btn btn--ghost-light">Coordinar una visita</a>
+              <a href="#donaciones" class="btn btn--ghost-light">Apoyar con una donación</a>
+            </div>
+            <div class="hero-facts" aria-label="Datos institucionales verificados">
+              <div>
+                <span class="hero-fact__num">1890</span>
+                <span class="hero-fact__label">Fundado el 8 de septiembre por la Sociedad de San Vicente de Paúl</span>
+              </div>
+              <div>
+                <span class="hero-fact__num">REPS 68-04002</span>
+                <span class="hero-fact__label">Código reportado por la institución</span>
+              </div>
+              <div>
+                <span class="hero-fact__num">Sin ánimo de lucro</span>
+                <span class="hero-fact__label">Entidad privada · Régimen Tributario Especial</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <picture class="hero-media__picture">
+              <source media="(max-width: 768px)" srcset="./assets/images/hero-portada-mobile.jpg" />
+              <img
+                id="hero-portrait-img"
+                src="./assets/images/hero-portada-desktop.jpg"
+                alt="Retrato de una persona mayor sonriente, de cabello blanco y ojos claros color castaño miel, integrada en el patio real del Centro de Bienestar del Anciano San Pedro Claver de San Gil"
+                class="hero-media__img"
+                fetchpriority="high"
+              />
+            </picture>
+
+            <div class="hero-floating-card">
+              <div class="hero-floating-card__eyebrow">Carisma Vicentino</div>
+              <p class="hero-floating-card__text">
+                Cuidado integral en un ambiente de amor, tranquilidad y calidez humana en el barrio San Juan de Dios.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos visibles -->
+        <div class="quick-pillars" aria-label="Accesos directos principales">
+          <a href="#espacios" class="quick-card">
+            <div class="quick-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20h14V9.5"></path>
+                <path d="M9.5 20v-6h5v6"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="quick-card__title">Conocer el hogar</h2>
+              <p class="quick-card__desc">Recorre en fotografías reales los patios, jardines, corredores y ambientes de convivencia.</p>
+            </div>
+          </a>
+
+          <a href="#familias" class="quick-card quick-card--warm">
+            <div class="quick-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                <path d="M8 2v4m8-4v4M3 10h18"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="quick-card__title">Preparar una visita</h2>
+              <p class="quick-card__desc">Consulta la guía para familias, ubicación en San Gil y canal de Secretaría por confirmar.</p>
+            </div>
+          </a>
+
+          <a href="#donaciones" class="quick-card quick-card--gold">
+            <div class="quick-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 21s-7-4.5-9.2-8.7C1.1 9 3 5 6.8 5c2.1 0 3.7 1.1 5.2 2.9C13.5 6.1 15.1 5 17.2 5 21 5 22.9 9 21.2 12.3 19 16.5 12 21 12 21z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="quick-card__title">Apoyar la institución</h2>
+              <p class="quick-card__desc">Conoce cómo conversar con el Centro para sumar tu solidaridad económica o en especie.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. HISTORIA — TRADICIÓN VICENTINA DESDE 1890
+         ==================================================================== -->
+    <section id="historia" class="section section--alt" aria-labelledby="historia-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nuestra trayectoria</span>
+          <h2 id="historia-heading" class="section-title">Historia y carisma vicentino en San Gil</h2>
+          <p class="section-subtitle">
+            El Centro de Bienestar del Anciano San Pedro Claver de San Gil nació el 8 de septiembre de 1890 gracias a la Sociedad de San Vicente de Paúl de San Gil, con la vocación de brindar amparo y cuidado integral a las personas mayores menos favorecidas.
+          </p>
+        </div>
+
+        <div class="history-grid">
+          <div class="reveal">
+            <div class="history-photo-card">
+              <img src="./assets/images/historia-arquitectura.jpg" alt="Arquitectura tradicional en ladrillo del Centro de Bienestar del Anciano San Pedro Claver de San Gil" loading="lazy" />
+              <div class="history-photo-card__caption">
+                <span>Sede institucional · Barrio San Juan de Dios, San Gil</span>
+                <strong>Desde 1890</strong>
+              </div>
+            </div>
+
+            <blockquote class="editorial-quote">
+              <p>“Cuidado integral de personas mayores menos favorecidas y desprotegidas, en un ambiente de amor, tranquilidad y carisma vicentino.”</p>
+              <cite>Propósito institucional descrito por el establecimiento</cite>
+            </blockquote>
+
+            <div class="legal-meta-grid" aria-label="Identificación jurídica reportada">
+              <div class="legal-chip">
+                <span class="legal-chip__k">Naturaleza</span>
+                <span class="legal-chip__v">Entidad privada sin ánimo de lucro · Régimen Tributario Especial</span>
+              </div>
+              <div class="legal-chip">
+                <span class="legal-chip__k">Personería Jurídica</span>
+                <span class="legal-chip__v">No. 11492 del 22 de agosto de 1984 (reportada por el establecimiento)</span>
+              </div>
+              <div class="legal-chip">
+                <span class="legal-chip__k">Código REPS reportado</span>
+                <span class="legal-chip__v">68-04002</span>
+              </div>
+              <div class="legal-chip">
+                <span class="legal-chip__k">Apoyo a planta física</span>
+                <span class="legal-chip__v">Fundación Nelly Ramírez Moreno (reparaciones durante varios años)</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="timeline-list" class="timeline" aria-label="Línea de tiempo institucional"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ESPACIOS — GALERÍA REAL DEL ESTABLECIMIENTO
+         ==================================================================== -->
+    <section id="espacios" class="section" aria-labelledby="espacios-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Recorrido fotográfico</span>
+          <h2 id="espacios-heading" class="section-title">Espacios pensados para la calma y la convivencia</h2>
+          <p class="section-subtitle">
+            Fotografías reales del establecimiento en San Gil: patios abiertos, jardines, arquitectura tradicional en ladrillo y áreas comunes para la vida diaria. Haz clic en cualquier imagen para verla en pantalla completa.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filtrar espacios del hogar">
+            <button type="button" class="filter-pill is-active" data-filter="todos" role="tab">Todos los espacios</button>
+            <button type="button" class="filter-pill" data-filter="jardines" role="tab">Jardines y patio</button>
+            <button type="button" class="filter-pill" data-filter="arquitectura" role="tab">Arquitectura y corredores</button>
+            <button type="button" class="filter-pill" data-filter="interiores" role="tab">Áreas comunes y bienestar</button>
+          </div>
+          <span style="font-size:0.84rem; color:var(--ink-muted);">
+            Respetamos la privacidad: no se publican nombres ni datos de residentes.
+          </span>
+        </div>
+
+        <div id="spaces-grid" class="spaces-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. BIENESTAR Y CUIDADO
+         ==================================================================== -->
+    <section id="bienestar" class="section section--alt" aria-labelledby="bienestar-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Propósito institucional</span>
+          <h2 id="bienestar-heading" class="section-title">Bienestar y cuidado integral</h2>
+          <p class="section-subtitle">
+            La misión descrita por el Centro se orienta al acompañamiento integral de personas mayores menos favorecidas y desprotegidas en seis dimensiones esenciales de la vida cotidiana, siempre bajo un espíritu cristiano y vicentino.
+          </p>
+        </div>
+
+        <div id="care-grid" class="care-grid"></div>
+
+        <div class="prudence-note reveal">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
+          </svg>
+          <div>
+            <strong>Información transparente:</strong> Esta sección describe únicamente el propósito general reportado por la institución (vivienda, alimentación, vestido, salud, recreación y rehabilitación) y su código REPS reportado (68-04002). Los alcances específicos, requisitos de ingreso y horarios se confirman directamente con Secretaría.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. FAMILIAS — CARTELERA DEMO + GUÍA DE VISITA + CONTROL PWA
+         ==================================================================== -->
+    <section id="familias" class="section" aria-labelledby="familias-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Acompañamiento a familias</span>
+          <h2 id="familias-heading" class="section-title">Cartelera del hogar y guía para visitas</h2>
+          <p class="section-subtitle">
+            Un espacio claro para que las familias encuentren avisos institucionales, orientaciones antes de visitar el Centro y accesos directos a los canales oficiales.
+          </p>
+        </div>
+
+        <div class="families-layout">
+          <!-- Cartelera de avisos de demostración -->
+          <div class="board-panel reveal">
+            <div class="panel-head">
+              <h3 class="panel-title">Cartelera de avisos</h3>
+              <span class="badge-demo">Contenido de demostración</span>
+            </div>
+            <p style="margin:0 0 1.2rem; font-size:0.9rem; color:var(--ink-secondary);">
+              Los siguientes anuncios son ejemplos visuales para mostrar cómo la administración podrá comunicar novedades a las familias desde un panel editorial futuro.
+            </p>
+            <div id="notice-list" class="notice-list"></div>
+
+            <div class="cms-preview-box">
+              <button type="button" id="btn-toggle-cms" class="btn btn--outline btn--sm">
+                Ver esquema preparado para panel editorial
+              </button>
+              <pre id="cms-schema-preview" class="cms-code" aria-label="Esquema JSON para futura gestión editorial"></pre>
+            </div>
+          </div>
+
+          <!-- Guía interactiva de visita + control PWA demostrativo -->
+          <div class="visit-prep-panel reveal">
+            <div class="panel-head">
+              <h3 class="panel-title">Preparar una visita</h3>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--forest);">Lista orientativa</span>
+            </div>
+            <p style="margin:0 0 1rem; font-size:0.89rem; color:var(--ink-secondary);">
+              Marque cada paso como recordatorio antes de acercarse. Los horarios y requisitos vigentes se confirmarán antes de la publicación oficial.
+            </p>
+            <ul id="visit-checklist" class="checklist"></ul>
+
+            <button type="button" class="btn btn--primary" style="width:100%;" data-secretaria-btn="confirmar horarios y recomendaciones de visita">
+              Consultar con Secretaría
+            </button>
+
+            <!-- Control PWA de Avisos del Hogar claramente explicado como demo -->
+            <div class="pwa-notify-demo" aria-label="Control demostrativo de avisos del hogar">
+              <div class="pwa-notify-demo__top">
+                <strong style="color:var(--forest-deep); font-size:0.92rem;">Avisos del hogar (PWA)</strong>
+                <span class="toggle-disabled" role="switch" aria-checked="false" aria-disabled="true" title="Función demostrativa desactivada"></span>
+              </div>
+              <p style="margin:0; font-size:0.82rem; color:var(--ink-secondary);">
+                <strong>Vista de demostración (desactivada):</strong> las notificaciones push no están activas en esta propuesta. Su habilitación futura dependerá de la autorización del Centro y configuración del servidor en KroniX.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos para familias -->
+        <div class="quick-links-strip reveal" aria-label="Accesos rápidos para familias">
+          <a href="#visitas" class="mini-link-card">
+            <strong>Ubicación</strong>
+            <span>Calle 11 # 4-29, San Gil</span>
+          </a>
+          <a href="#visitas" class="mini-link-card">
+            <strong>Horarios</strong>
+            <span data-config-hours>Por confirmar con Secretaría</span>
+          </a>
+          <button type="button" class="mini-link-card" style="text-align:left; cursor:pointer;" data-secretaria-btn="comunicarse con Secretaría">
+            <strong>Contacto oficial</strong>
+            <span>Consultar con Secretaría</span>
+          </button>
+          <a href="#pqr" class="mini-link-card">
+            <strong>Solicitudes PQR</strong>
+            <span>Formulario de demostración</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. VISITAS Y UBICACIÓN
+         ==================================================================== -->
+    <section id="visitas" class="section section--alt" aria-labelledby="visitas-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Cómo llegar</span>
+          <h2 id="visitas-heading" class="section-title">Visitas y ubicación en San Gil</h2>
+          <p class="section-subtitle">
+            Encuentra la dirección reportada del establecimiento y coordina tu visita directamente a través del canal que autorice la Secretaría.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card reveal">
+            <div>
+              <div class="address-highlight">
+                <span class="address-highlight__label">Dirección reportada</span>
+                <p class="address-highlight__value" data-config-address>Calle 11 # 4-29, barrio San Juan de Dios, San Gil, Santander</p>
+              </div>
+
+              <div class="info-rows" style="margin-top:1.4rem;">
+                <div class="info-row">
+                  <span>Horarios de visita</span>
+                  <strong data-config-hours>Por confirmar con Secretaría</strong>
+                </div>
+                <div class="info-row">
+                  <span>Atención de Secretaría</span>
+                  <strong>Por confirmar con Secretaría</strong>
+                </div>
+                <div class="info-row">
+                  <span>Teléfono / WhatsApp oficial</span>
+                  <strong>Editable en centro.config.js</strong>
+                </div>
+                <div class="info-row">
+                  <span>Municipio</span>
+                  <strong>San Gil, Santander, Colombia</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" data-secretaria-btn="coordinar una visita al Centro">
+                Consultar con Secretaría
+              </button>
+              <button type="button" id="btn-copy-address" class="btn btn--outline">
+                Copiar dirección
+              </button>
+            </div>
+          </div>
+
+          <div class="map-visual-card reveal">
+            <img src="./assets/images/espacio-fachada-entorno.jpg" alt="Entorno y espacios del Centro de Bienestar del Anciano San Pedro Claver en San Gil" class="map-visual-card__photo" loading="lazy" />
+            <div class="map-visual-card__body">
+              <div>
+                <h3 style="font-family:var(--font-serif); font-size:1.55rem; margin:0 0 0.35rem; color:var(--forest-deep);">Abrir ubicación en Google Maps</h3>
+                <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                  El siguiente enlace abre una búsqueda directa por la dirección reportada en San Gil, sin afirmar horarios confirmados ni depender de claves de pago de mapas.
+                </p>
+              </div>
+              <div class="btn-row">
+                <a href="#" data-config-maps target="_blank" rel="noopener noreferrer" class="btn btn--terracotta">
+                  <span>Ver dirección en Google Maps</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. DONACIONES — SOSTENIMIENTO SOLIDARIO
+         ==================================================================== -->
+    <section id="donaciones" class="section section--dark" aria-labelledby="donaciones-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Solidaridad que sostiene el hogar</span>
+          <h2 id="donaciones-heading" class="section-title">Tu apoyo fortalece una obra de más de un siglo</h2>
+          <p class="section-subtitle">
+            El Centro se sostiene con recursos públicos, aportes de algunas familias y donaciones particulares. Su situación económica requiere el acompañamiento generoso de entidades y personas solidarias para continuar brindando cuidado digno.
+          </p>
+        </div>
+
+        <div class="donations-grid">
+          <article class="donation-card reveal">
+            <div>
+              <span class="donation-card__tag">Opción informativa</span>
+              <h3 class="donation-card__title" style="margin-top:0.85rem;">Donación económica</h3>
+              <p class="donation-card__desc" style="margin-top:0.6rem;">
+                Si deseas realizar un aporte económico como persona natural o empresa, conversa directamente con Secretaría para recibir únicamente los canales bancarios o comprobantes oficialmente autorizados por el Centro.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn--gold" data-secretaria-btn="orientación sobre donación económica">
+                Conversar sobre una donación económica
+              </button>
+            </div>
+          </article>
+
+          <article class="donation-card reveal">
+            <div>
+              <span class="donation-card__tag">Opción informativa</span>
+              <h3 class="donation-card__title" style="margin-top:0.85rem;">Donación en especie</h3>
+              <p class="donation-card__desc" style="margin-top:0.6rem;">
+                Antes de entregar alimentos, elementos de aseo, vestido u otros aportes en especie, consulta con Secretaría las necesidades prioritarias vigentes y la forma adecuada de recepción.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn--light" data-secretaria-btn="orientación sobre donación en especie">
+                Consultar donación en especie
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="donation-transparency reveal">
+          <strong>Respaldo y transparencia:</strong> Entidad privada sin ánimo de lucro perteneciente al <strong>Régimen Tributario Especial</strong>, con <strong>Personería Jurídica No. 11492 del 22 de agosto de 1984</strong>. En esta demostración no se muestran cuentas bancarias, llaves Bre-B ni pasarelas de pago; el botón de contacto está señalado en <code>src/config/centro.config.js</code> para conectarse exclusivamente al canal oficial que autorice la institución.
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. PQR — FORMULARIO DEMO + CONSULTA POR RADICADO
+         ==================================================================== -->
+    <section id="pqr" class="section" aria-labelledby="pqr-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Atención y escucha</span>
+          <h2 id="pqr-heading" class="section-title">Peticiones, quejas, reclamos y sugerencias (PQR)</h2>
+          <p class="section-subtitle">
+            Interfaz funcional de demostración preparada para conectarse a un endpoint oficial de KroniX cuando la propuesta sea aprobada.
+          </p>
+        </div>
+
+        <div class="pqr-grid">
+          <!-- Formulario de demostración -->
+          <div class="pqr-card reveal">
+            <div class="panel-head">
+              <h3 class="panel-title">Enviar una solicitud</h3>
+              <span class="badge-demo">Formulario de demostración</span>
+            </div>
+
+            <div class="pqr-warning" role="note">
+              <strong>Aviso importante:</strong> En esta demostración no se transmiten ni almacenan datos reales. <strong>Por favor, no incluya historias clínicas, diagnósticos ni información médica sensible.</strong>
+            </div>
+
+            <form id="pqr-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="pqr-tipo">Tipo de solicitud *</label>
+                  <select id="pqr-tipo" name="tipo" required>
+                    <option value="">Seleccione una opción</option>
+                    <option value="Petición">Petición</option>
+                    <option value="Queja">Queja</option>
+                    <option value="Reclamo">Reclamo</option>
+                    <option value="Sugerencia">Sugerencia</option>
+                    <option value="Felicitación">Felicitación</option>
+                  </select>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="pqr-nombre">Nombre completo *</label>
+                  <input id="pqr-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. María Gómez" required />
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="pqr-contacto">Correo o teléfono de contacto *</label>
+                  <input id="pqr-contacto" name="contacto" type="text" placeholder="Ej. correo@ejemplo.com o 300 000 0000" required />
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="pqr-asunto">Asunto *</label>
+                  <input id="pqr-asunto" name="asunto" type="text" placeholder="Resumen breve de su solicitud" required />
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="pqr-mensaje">Mensaje *</label>
+                  <textarea id="pqr-mensaje" name="mensaje" rows="4" placeholder="Escriba su consulta o comentario sin incluir datos médicos ni historias clínicas..." required></textarea>
+                  <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="checkbox-field">
+                    <input id="pqr-datos" type="checkbox" required />
+                    <span>
+                      Acepto el aviso de política de tratamiento de datos (en esta demostración los datos no se envían ni almacenan; antes de publicar se conectará la política oficial autorizada por el Centro).
+                    </span>
+                  </label>
+                  <span id="pqr-datos-error" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="btn-row" style="margin-top:1.3rem;">
+                <button type="submit" class="btn btn--primary">Validar y simular envío (Demo)</button>
+                <button type="reset" class="btn btn--outline">Limpiar campos</button>
+              </div>
+            </form>
+
+            <div id="pqr-status" class="form-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Consulta de radicado de demostración -->
+          <aside class="pqr-card reveal" aria-labelledby="radicado-heading">
+            <div class="panel-head">
+              <h3 id="radicado-heading" class="panel-title">Consultar con radicado</h3>
+              <span class="badge-demo">Sin conexión real</span>
+            </div>
+            <p style="margin:0 0 1rem; font-size:0.9rem; color:var(--ink-secondary);">
+              Espacio demostrativo para que las familias puedan hacer seguimiento a su solicitud cuando el endpoint oficial de KroniX esté conectado.
+            </p>
+
+            <form id="radicado-form" novalidate>
+              <div class="form-field">
+                <label for="radicado-input">Número de radicado</label>
+                <input id="radicado-input" type="text" placeholder="Ej. DEMO-SPC-2026-001" />
+              </div>
+              <div class="btn-row" style="margin-top:0.9rem;">
+                <button type="submit" class="btn btn--primary btn--sm">Consultar (Demo)</button>
+                <button type="button" id="btn-use-demo-radicado" class="btn btn--outline btn--sm">Probar ejemplo</button>
+              </div>
+            </form>
+
+            <div id="radicado-result" class="radicado-result" role="status" aria-live="polite"></div>
+
+            <div style="margin-top:1.4rem; padding-top:1.1rem; border-top:1px dashed var(--border-strong); font-size:0.82rem; color:var(--ink-muted);">
+              <strong>Integración KroniX:</strong><br />
+              Ruta sugerida: <code data-config-ruta>/san-pedro-claver</code><br />
+              Endpoint configurable en <code>src/config/centro.config.js</code>:<br />
+              <code data-config-endpoint style="word-break:break-all;"></code>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Centro de Bienestar del Anciano San Pedro Claver de San Gil</h3>
+          <p style="margin:0 0 0.7rem; font-size:0.9rem;">
+            Fundado el 8 de septiembre de 1890 por la Sociedad de San Vicente de Paúl de San Gil. Entidad privada sin ánimo de lucro perteneciente al Régimen Tributario Especial.
+          </p>
+          <p style="margin:0; font-size:0.84rem; color:rgba(250,246,238,0.72);">
+            Personería Jurídica No. 11492 del 22 de agosto de 1984 · Código REPS reportado: 68-04002.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Secciones</h3>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#espacios">Espacios del hogar</a></li>
+            <li><a href="#bienestar">Bienestar y cuidado</a></li>
+            <li><a href="#familias">Familias y cartelera</a></li>
+            <li><a href="#visitas">Visitas y ubicación</a></li>
+            <li><a href="#donaciones">Donaciones</a></li>
+            <li><a href="#pqr">PQR (Demostración)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Ubicación y PWA</h3>
+          <p style="margin:0 0 0.65rem; font-size:0.9rem;" data-config-address>
+            Calle 11 # 4-29, barrio San Juan de Dios, San Gil, Santander
+          </p>
+          <p style="margin:0 0 1rem; font-size:0.84rem; color:rgba(250,246,238,0.72);">
+            Horarios y canales telefónicos: Por confirmar con Secretaría antes de publicación.
+          </p>
+          <button type="button" class="btn btn--ghost-light btn--sm" data-pwa-install>
+            <span>Cómo instalar en el celular</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Propuesta demostrativa independiente preparada para revisión y futura integración en KroniX.</span>
+        <span>Los campos de contacto, horarios y políticas deben ser confirmados por la administración del Centro.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navegación inferior móvil (PWA) -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
+    <div class="mobile-bottom-nav__list">
+      <a href="#inicio" class="mobile-nav-item is-active" data-nav-section="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"></path>
+        </svg>
+        <span>Inicio</span>
+      </a>
+      <a href="#espacios" class="mobile-nav-item" data-nav-section="espacios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <circle cx="8.5" cy="9.5" r="1.5"></circle>
+          <path d="M21 16l-5-5-4 4-3-3-6 6"></path>
+        </svg>
+        <span>Espacios</span>
+      </a>
+      <a href="#familias" class="mobile-nav-item" data-nav-section="familias">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"></path>
+          <circle cx="10" cy="7" r="4"></circle>
+          <path d="M21 21v-2a4 4 0 00-3-3.87"></path>
+        </svg>
+        <span>Familias</span>
+      </a>
+      <a href="#donaciones" class="mobile-nav-item" data-nav-section="donaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s-7-4.5-9.2-8.7C1.1 9 3 5 6.8 5c2.1 0 3.7 1.1 5.2 2.9C13.5 6.1 15.1 5 17.2 5 21 5 22.9 9 21.2 12.3 19 16.5 12 21 12 21z"></path>
+        </svg>
+        <span>Apoyar</span>
+      </a>
+      <button type="button" id="btn-mobile-menu" class="mobile-nav-item" aria-label="Abrir todas las secciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span>Menú</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Lightbox de Espacios -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="modal-close" aria-label="Cerrar vista ampliada">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <div>
+          <h3 id="lightbox-title" style="font-family:var(--font-serif); font-size:1.45rem; margin:0 0 0.2rem;"></h3>
+          <p id="lightbox-desc" style="margin:0; font-size:0.88rem; color:rgba(250,246,238,0.8);"></p>
+        </div>
+        <div class="lightbox-nav">
+          <span id="lightbox-counter" style="align-self:center; font-size:0.84rem; margin-right:0.5rem; color:var(--gold-soft);"></span>
+          <button type="button" id="lightbox-prev" class="btn btn--ghost-light btn--sm">Anterior</button>
+          <button type="button" id="lightbox-next" class="btn btn--ghost-light btn--sm">Siguiente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Consultar con Secretaría (Configurable) -->
+  <div id="secretaria-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="secretaria-title">
+    <div class="modal-dialog">
+      <button type="button" id="secretaria-close" class="modal-close" data-close-modal aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="badge-demo" style="margin-bottom:0.75rem;">Canal configurable — Demostración</span>
+      <h3 id="secretaria-title" class="panel-title" style="margin-bottom:0.6rem;">Consultar con Secretaría</h3>
+      <p style="margin:0 0 0.9rem; color:var(--ink-secondary); font-size:0.94rem;">
+        Has seleccionado este acceso para <strong id="secretaria-context">orientación institucional</strong>.
+      </p>
+      <p style="margin:0 0 1rem; color:var(--ink-secondary); font-size:0.92rem;">
+        En esta demostración no se incluyen teléfonos, WhatsApp ni correos inventados. Cuando la administración del Centro autorice los canales oficiales, solo deberá actualizar el archivo único <code>src/config/centro.config.js</code> y este botón conectará automáticamente al medio aprobado.
+      </p>
+      <div class="address-highlight" style="margin-bottom:1.2rem;">
+        <span class="address-highlight__label">Dirección reportada</span>
+        <p style="margin:0.25rem 0 0; font-weight:700; color:var(--forest-deep);" data-config-address></p>
+      </div>
+      <div class="btn-row">
+        <a href="#pqr" class="btn btn--primary btn--sm" data-close-modal>Ir a PQR (Demo)</a>
+        <button type="button" class="btn btn--outline btn--sm" data-close-modal>Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Guía de instalación PWA -->
+  <div id="pwa-guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-guide-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar guía de instalación">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="badge-demo" style="margin-bottom:0.75rem;">Experiencia móvil PWA</span>
+      <h3 id="pwa-guide-title" class="panel-title" style="margin-bottom:0.65rem;">Agregar a la pantalla de inicio</h3>
+      <p style="margin:0 0 1rem; font-size:0.92rem; color:var(--ink-secondary);">
+        Esta propuesta funciona como Aplicación Web Progresiva (PWA) directamente desde el navegador, sin requerir descarga desde tiendas de aplicaciones.
+      </p>
+      <ol style="margin:0 0 1.2rem; padding-left:1.2rem; font-size:0.9rem; color:var(--ink-secondary); display:grid; gap:0.55rem;">
+        <li><strong>En iPhone (Safari):</strong> pulsa el botón <em>Compartir</em> y selecciona <em>“Agregar a pantalla de inicio”</em>.</li>
+        <li><strong>En Android (Chrome / Edge):</strong> abre el menú del navegador (tres puntos) y toca <em>“Instalar aplicación”</em> o <em>“Agregar a pantalla principal”</em>.</li>
+        <li><strong>En computador (Chrome / Edge):</strong> haz clic en el ícono de instalación ubicado en la barra de direcciones si aparece disponible.</li>
+      </ol>
+      <button type="button" class="btn btn--primary btn--sm" data-close-modal>Cerrar guía</button>
+    </div>
+  </div>
+
+  <!-- Modal Menú Móvil completo (las 8 secciones) -->
+  <div id="mobile-menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h3 id="mobile-menu-title" class="panel-title" style="margin-bottom:1rem;">Todas las secciones</h3>
+      <div style="display:grid; gap:0.55rem;">
+        <a href="#inicio" class="btn btn--outline" style="justify-content:flex-start;">1. Inicio</a>
+        <a href="#historia" class="btn btn--outline" style="justify-content:flex-start;">2. Historia y tradición desde 1890</a>
+        <a href="#espacios" class="btn btn--outline" style="justify-content:flex-start;">3. Espacios del hogar</a>
+        <a href="#bienestar" class="btn btn--outline" style="justify-content:flex-start;">4. Bienestar y cuidado</a>
+        <a href="#familias" class="btn btn--outline" style="justify-content:flex-start;">5. Familias y cartelera</a>
+        <a href="#visitas" class="btn btn--outline" style="justify-content:flex-start;">6. Visitas y ubicación</a>
+        <a href="#donaciones" class="btn btn--outline" style="justify-content:flex-start;">7. Donaciones</a>
+        <a href="#pqr" class="btn btn--outline" style="justify-content:flex-start;">8. PQR y consulta de radicado</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/config/centro.config.js"></script>
+  <script src="./src/data/contenido.data.js"></script>
+  <script src="./src/scripts/app.js"></script>
+</body>
+</html>

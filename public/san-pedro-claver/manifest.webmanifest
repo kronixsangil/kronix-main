@@ -1,0 +1,30 @@
+{
+  "name": "Centro de Bienestar del Anciano San Pedro Claver de San Gil",
+  "short_name": "San Pedro Claver",
+  "description": "Propuesta web y PWA del Centro de Bienestar del Anciano San Pedro Claver de San Gil, Santander. Trayectoria vicentina desde 1890.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#2B4230",
+  "lang": "es-CO",
+  "categories": [
+    "lifestyle",
+    "social"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
